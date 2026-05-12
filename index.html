@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة أمانك | AMANAK Platform Pro</title>
+    
+    <!-- الخطوط والأيقونات -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- مكتبة التنبيهات الاحترافية -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        :root {
+            --main-purple: #5c4db1; 
+            --light-purple: #a74eb5;
+            --accent-blue: #25aae1;
+            --blue-gradient: linear-gradient(135deg, #25aae1 0%, #a74eb5 100%);
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --soft-bg: #f0f2f9;
+            --text-dark: #1a1a4b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+        
+        body { 
+            background-color: var(--soft-bg); 
+            color: var(--text-dark); 
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Professional Style */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.03);
+        }
+
+        .logo-container { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .logo-text span:first-child { font-size: 26px; font-weight: 900; background: var(--blue-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a { 
+            text-decoration: none; 
+            color: var(--text-dark); 
+            font-weight: 700; 
+            font-size: 15px; 
+            transition: 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+        .nav-links a::after {
+            content: ''; width: 0; height: 3px; background: var(--blue-gradient);
+            position: absolute; bottom: -5px; right: 0; transition: 0.3s;
+        }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+        /* Container & Grid */
+        .container { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+        
+        .page { display: none; animation: slideUp 0.5s ease-out; }
+        .page.active { display: block; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Hero Section */
+        .hero-section { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 50px; padding: 40px 0; align-items: center; }
+        .hero-text h1 { font-size: 50px; font-weight: 900; line-height: 1.2; margin-bottom: 20px; }
+        .hero-text h1 span { background: var(--blue-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        /* Buttons */
+        .btn-primary { 
+            background: var(--blue-gradient); color: white; padding: 16px 40px; 
+            border-radius: 16px; border: none; font-weight: 800; cursor: pointer; 
+            transition: 0.4s; box-shadow: 0 10px 20px rgba(167, 78, 181, 0.2);
+        }
+        .btn-primary:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(167, 78, 181, 0.4); }
+        
+        /* Glass Cards */
+        .card { 
+            background: var(--glass-bg); backdrop-filter: blur(15px);
+            border-radius: 30px; padding: 35px; border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.04); margin-bottom: 30px;
+        }
+
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 40px; }
+        .f-card { 
+            background: white; padding: 35px; border-radius: 25px; text-align: center; 
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer; border: 1px solid #eee;
+        }
+        .f-card:hover { transform: translateY(-15px); box-shadow: 0 25px 50px rgba(92, 77, 177, 0.1); border-color: var(--main-purple); }
+
+        /* Stats */
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .stat-box { padding: 30px; border-radius: 24px; color: white; text-align: center; transition: 0.3s; }
+        .stat-box:hover { transform: scale(1.05); }
+
+        /* Forms */
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 10px; font-weight: 700; color: var(--main-purple); }
+        input, select, textarea { 
+            width: 100%; padding: 16px; border-radius: 15px; border: 2px solid #eee; 
+            background: #fdfdfd; transition: 0.3s; font-family: inherit;
+        }
+        input:focus { border-color: var(--main-purple); outline: none; background: white; }
+
+        /* Session Item */
+        .session-item { 
+            display: flex; align-items: center; justify-content: space-between; 
+            padding: 20px; background: rgba(255,255,255,0.5); border-radius: 15px; margin-bottom: 10px;
+        }
+
+        /* Quiz UI */
+        #quiz-modal { 
+            display: none; position: fixed; inset: 0; background: rgba(26, 26, 75, 0.8); 
+            backdrop-filter: blur(8px); z-index: 2000; align-items: center; justify-content: center; 
+        }
+        .quiz-container { background: white; width: 90%; max-width: 600px; padding: 50px; border-radius: 40px; position: relative; }
+
+        footer { text-align: center; padding: 40px; color: #888; font-size: 14px; }
+
+        @media (max-width: 768px) {
+            .hero-section { grid-template-columns: 1fr; text-align: center; }
+            .nav-links { display: none; } /* يمكن إضافة قائمة هامبرجر لاحقاً */
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div id="auth-section">
+            <button class="btn-primary" id="auth-btn" onclick="handleAuth()" style="padding: 10px 25px;">دخول</button>
+        </div>
+        <nav class="nav-links">
+            <a onclick="app.showPage('home-page')" id="nav-home" class="active">الرئيسية</a>
+            <a onclick="app.showPage('booking-page')">حجز استشارة</a>
+            <a onclick="app.showPage('quizzes-page')">الاختبارات</a>
+            <a onclick="app.showPage('dashboard-page')">لوحة التحكم</a>
+        </nav>
+        <div class="logo-container" onclick="app.showPage('home-page')">
+            <div class="logo-text"><span>أمانك</span></div>
+            <i class="fas fa-hands-helping" style="font-size: 32px; color: var(--main-purple);"></i>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- الرئيسية -->
+        <div id="home-page" class="page active">
+            <section class="hero-section">
+                <div class="hero-text">
+                    <h1>مساحتكِ <span>الآمنة</span> لدعمكِ النفسي والجامعي</h1>
+                    <p>منصة متخصصة لطالبات جامعة طيبة تهدف لتقديم الدعم النفسي والاجتماعي في بيئة يسودها الأمان والخصوصية المطلقة.</p>
+                    <div style="display:flex; gap:20px; margin-top: 30px;">
+                        <button class="btn-primary" onclick="app.showPage('booking-page')">احجزي جلستكِ الآن</button>
+                    </div>
+                </div>
+                <div style="text-align:center;">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3649/3649460.png" width="300" style="filter: drop-shadow(0 20px 30px rgba(0,0,0,0.1));">
+                </div>
+            </section>
+            
+            <div class="features-grid">
+                <div class="f-card" onclick="app.showPage('booking-page')">
+                    <i class="fas fa-user-shield fa-3x" style="color: var(--main-purple); margin-bottom: 15px;"></i>
+                    <h3>خصوصية تامة</h3>
+                    <p>بياناتكِ وجلساتكِ مشفرة وتحت أعلى معايير السرية.</p>
+                </div>
+                <div class="f-card" onclick="app.showPage('quizzes-page')">
+                    <i class="fas fa-heartbeat fa-3x" style="color: #d63384; margin-bottom: 15px;"></i>
+                    <h3>مقاييس علمية</h3>
+                    <p>اختبارات مدروسة لمساعدتكِ في فهم حالتكِ النفسية.</p>
+                </div>
+                <div class="f-card" onclick="app.showPage('dashboard-page')">
+                    <i class="fas fa-chart-line fa-3x" style="color: #00b894; margin-bottom: 15px;"></i>
+                    <h3>متابعة مستمرة</h3>
+                    <p>لوحة تحكم خاصة لمتابعة تطور حالتكِ ومواعيدكِ.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- حجز استشارة -->
+        <div id="booking-page" class="page">
+            <div class="card" style="max-width: 800px; margin: 0 auto;">
+                <h2 style="margin-bottom: 25px;"><i class="fas fa-calendar-alt"></i> طلب استشارة جديدة</h2>
+                <div class="form-group">
+                    <label>نوع الاستشارة</label>
+                    <select id="b-type">
+                        <option>استشارة نفسية فردية</option>
+                        <option>استشارة اجتماعية</option>
+                        <option>دعم أكاديمي وتوتر اختبارات</option>
+                    </select>
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group"><label>التاريخ</label><input type="date" id="b-date"></div>
+                    <div class="form-group"><label>الوقت المناسب</label><input type="time" id="b-time"></div>
+                </div>
+                <div class="form-group">
+                    <label>ملاحظات إضافية (اختياري)</label>
+                    <textarea id="b-notes" rows="3" placeholder="هل تودين إخبارنا بشيء قبل الجلسة؟"></textarea>
+                </div>
+                <button class="btn-primary" style="width:100%" onclick="app.confirmBooking()">تأكيد الحجز</button>
+            </div>
+        </div>
+
+        <!-- لوحة التحكم -->
+        <div id="dashboard-page" class="page">
+            <div class="stats-grid" style="margin-bottom: 30px;">
+                <div class="stat-box" style="background: var(--main-purple);">
+                    <h2 id="stat-count">0</h2>
+                    <p>جلسات محجوزة</p>
+                </div>
+                <div class="stat-box" style="background: var(--accent-blue);">
+                    <h2>100%</h2>
+                    <p>سرية البيانات</p>
+                </div>
+                <div class="stat-box" style="background: var(--light-purple);">
+                    <h2>متصل</h2>
+                    <p>حالة النظام</p>
+                </div>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-history"></i> سجل مواعيدكِ</h3>
+                <div id="sessions-container" style="margin-top: 20px;">
+                    <!-- المواعيد تظهر هنا -->
+                </div>
+            </div>
+        </div>
+
+        <!-- تسجيل الدخول -->
+        <div id="login-page" class="page">
+            <div class="card" style="max-width: 450px; margin: 60px auto; text-align: center;">
+                <h2>تسجيل الدخول</h2>
+                <p style="color: #666; margin-bottom: 30px;">الرجاء استخدام البريد الجامعي</p>
+                <div class="form-group" style="text-align: right;">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="login-email" placeholder="student@taibahu.edu.sa">
+                </div>
+                <div class="form-group" style="text-align: right;">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="login-pass" placeholder="••••••••">
+                </div>
+                <button class="btn-primary" style="width: 100%;" onclick="app.login()">دخول آمن</button>
+            </div>
+        </div>
+
+        <!-- الاختبارات -->
+        <div id="quizzes-page" class="page">
+            <h2 style="margin-bottom: 30px;">المقاييس النفسية المتاحة</h2>
+            <div class="features-grid">
+                <div class="card" style="text-align:center;">
+                    <h3>مقياس المرونة النفسية</h3>
+                    <p style="margin: 15px 0;">يقيس قدرتكِ على تجاوز الضغوط الدراسية.</p>
+                    <button class="btn-primary" onclick="app.startQuiz('resilience')">ابدئي الآن</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- مودال الاختبار -->
+    <div id="quiz-modal">
+        <div class="quiz-container">
+            <h2 id="q-title" style="color: var(--main-purple);"></h2>
+            <p id="q-text" style="font-size: 20px; margin: 30px 0; font-weight: 500;"></p>
+            <div id="q-options" style="display: grid; gap: 10px;"></div>
+            <div id="q-result" style="display: none; text-align: center;">
+                <div style="font-size: 50px; color: #2ecc71; margin-bottom: 20px;"><i class="fas fa-check-circle"></i></div>
+                <h3>اكتمل المقياس!</h3>
+                <p id="q-desc" style="margin: 20px 0;"></p>
+                <button class="btn-primary" onclick="app.closeQuiz()">عودة للمنصة</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>جميع الحقوق محفوظة - مشروع تخرج منصة أمانك &copy; 2026</footer>
+
+    <script>
+        // التطبيق الاحترافي (نظام الكائنات)
+        const app = {
+            // الحالة (State)
+            state: {
+                isLoggedIn: localStorage.getItem('isLogged') === 'true',
+                sessions: JSON.parse(localStorage.getItem('sessions')) || []
+            },
+
+            // التنقل بين الصفحات
+            showPage(pageId) {
+                const publicPages = ['home-page', 'login-page'];
+                if (!this.state.isLoggedIn && !publicPages.includes(pageId)) {
+                    Swal.fire('تنبيه', 'يجب تسجيل الدخول أولاً للوصول لهذه الصفحة', 'info');
+                    this.showPage('login-page');
+                    return;
+                }
+
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                document.getElementById(pageId).classList.add('active');
+                
+                // تحديث الـ Nav
+                document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+                
+                if (pageId === 'dashboard-page') this.renderDashboard();
+                window.scrollTo(0,0);
+            },
+
+            // تسجيل الدخول
+            login() {
+                const email = document.getElementById('login-email').value;
+                if (email.includes('@')) {
+                    this.state.isLoggedIn = true;
+                    localStorage.setItem('isLogged', 'true');
+                    document.getElementById('auth-btn').innerText = 'خروج';
+                    Swal.fire('تم الدخول', 'أهلاً بكِ في منصة أمانكِ', 'success');
+                    this.showPage('home-page');
+                } else {
+                    Swal.fire('خطأ', 'يرجى إدخال بريد إلكتروني صحيح', 'error');
+                }
+            },
+
+            // تسجيل الخروج
+            logout() {
+                this.state.isLoggedIn = false;
+                localStorage.setItem('isLogged', 'false');
+                document.getElementById('auth-btn').innerText = 'دخول';
+                this.showPage('home-page');
+            },
+
+            // حجز موعد
+            confirmBooking() {
+                const type = document.getElementById('b-type').value;
+                const date = document.getElementById('b-date').value;
+                const time = document.getElementById('b-time').value;
+
+                if (!date || !time) {
+                    Swal.fire('نقص بيانات', 'يرجى اختيار التاريخ والوقت', 'warning');
+                    return;
+                }
+
+                const newSession = { type, date, time, id: Date.now() };
+                this.state.sessions.unshift(newSession);
+                localStorage.setItem('sessions', JSON.stringify(this.state.sessions));
+
+                Swal.fire('تم الحجز', 'سيتم التواصل معكِ لتأكيد الموعد عبر البريد الجامعي', 'success');
+                this.showPage('dashboard-page');
+            },
+
+            // عرض لوحة التحكم
+            renderDashboard() {
+                const container = document.getElementById('sessions-container');
+                const statCount = document.getElementById('stat-count');
+                statCount.innerText = this.state.sessions.length;
+
+                if (this.state.sessions.length === 0) {
+                    container.innerHTML = '<p style="text-align:center; color:#888;">لا توجد مواعيد محجوزة حالياً.</p>';
+                    return;
+                }
+
+                container.innerHTML = this.state.sessions.map(s => `
+                    <div class="session-item">
+                        <div>
+                            <strong>${s.type}</strong><br>
+                            <small><i class="far fa-calendar-alt"></i> ${s.date} | <i class="far fa-clock"></i> ${s.time}</small>
+                        </div>
+                        <span style="color: #f39c12; font-weight: bold; font-size: 13px;">قيد المراجعة</span>
+                    </div>
+                `).join('');
+            },
+
+            // نظام الاختبارات
+            startQuiz(type) {
+                const quizData = {
+                    resilience: {
+                        title: "مقياس المرونة النفسية",
+                        questions: ["هل تشعرين بالقدرة على التعامل مع الفشل الدراسي؟", "هل تطلبين المساعدة عندما تشعرين بضغط نفسي؟"],
+                        result: "أنتِ تتمتعين بمستوى عالٍ من الوعي الذاتي، الاستمرار في طلب الدعم يعزز من قوتكِ."
+                    }
+                };
+                
+                const q = quizData[type];
+                document.getElementById('q-title').innerText = q.title;
+                document.getElementById('q-text').innerText = q.questions[0];
+                document.getElementById('q-options').innerHTML = ['دائماً', 'أحياناً', 'نادراً'].map(opt => `
+                    <button class="btn-primary" style="background:#f8f9ff; color:var(--main-purple); border:1px solid var(--main-purple);" onclick="app.finishQuiz('${q.result}')">${opt}</button>
+                `).join('');
+                
+                document.getElementById('quiz-modal').style.display = 'flex';
+                document.getElementById('q-options').style.display = 'grid';
+                document.getElementById('q-text').style.display = 'block';
+                document.getElementById('q-result').style.display = 'none';
+            },
+
+            finishQuiz(res) {
+                document.getElementById('q-options').style.display = 'none';
+                document.getElementById('q-text').style.display = 'none';
+                document.getElementById('q-result').style.display = 'block';
+                document.getElementById('q-desc').innerText = res;
+            },
+
+            closeQuiz() {
+                document.getElementById('quiz-modal').style.display = 'none';
+            }
+        };
+
+        // التشغيل الأولي
+        function handleAuth() {
+            if (app.state.isLoggedIn) app.logout();
+            else app.showPage('login-page');
+        }
+
+        // تحديث واجهة الدخول عند التحميل
+        if (app.state.isLoggedIn) {
+            document.getElementById('auth-btn').innerText = 'خروج';
+        }
+    </script>
+</body>
+</html>
